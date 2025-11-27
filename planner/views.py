@@ -8,30 +8,19 @@ def index(request):
     return render(request, "planner/index.html")
 
 
-<<<<<<< HEAD
-def meal(request, week_day):
-=======
 def meal(request, week_day, meal_id=None):
->>>>>>> 674034978f0862783272398f50a9c3ad54ab547b
      meal_types = {
         "1": "Breakfast",
         "2": "Lunch",
         "3": "Dinner",
         "4": "Snacks",
     }
-<<<<<<< HEAD
-     context = {
-        'day': week_day,
-        "meal_types": meal_types,
-        'meals': MEALS
-=======
      
      context = {
         'day': week_day,
         "meal_types": meal_types,
         'meals': MEALS,
         'meal': {"id": meal_id}
->>>>>>> 674034978f0862783272398f50a9c3ad54ab547b
         }
      return render(request, "planner/index.html", context)
 
@@ -47,9 +36,6 @@ def delete_meal(request, meal_id):
         # Redirect back to the same day
         return redirect('planner:meal', week_day=week_day)
     # If meal not found, just redirect to some default
-<<<<<<< HEAD
-    return redirect('planner:meal', week_day='monday')
-=======
     return redirect('planner:meal', week_day='monday')
 
 def edit_meal(request, meal_id):
@@ -125,4 +111,3 @@ def add_meal(request):
     print(f"Added meal: {new_meal}")
 
     return redirect("planner:meal", week_day=week_day)
->>>>>>> 674034978f0862783272398f50a9c3ad54ab547b
