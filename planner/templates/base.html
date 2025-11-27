@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Meal Muse{% endblock %}</title>
+
+  <!-- Tailwind CDN (quick prototyping) + tiny config for custom colors/fonts -->
+
+  <!-- Load Tailwind first -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Then apply your Tailwind config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            musePurple: '#B868E6',
+            musePink: '#F8E7EF',
+            museBlue: '#DCEEFF',
+            museGreen: '#DBF7D7',
+            museAccent: '#F6D94F'
+          },
+          fontFamily: {
+            display: ['"Poppins"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Local overrides (optional) -->
+  <link href="{% static 'css/app.css' %}" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen font-display">
+
+  {% include "header.html" %}
+<!-- DRY - Dont repeat yourself-->
+  <main class="">
+    {% block content %}
+    <!-- page content -->
+    {% endblock %}
+  </main>
+
+  {% include "footer.html" %}
+</body>
+<<<<<<< HEAD
+</html>
+=======
+</html>
+>>>>>>> 674034978f0862783272398f50a9c3ad54ab547b
